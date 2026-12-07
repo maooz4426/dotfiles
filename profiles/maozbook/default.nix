@@ -4,7 +4,6 @@
   imports = [ ../darwin ];
 
   homebrew.taps = [
-    "hashicorp/tap"
     "homebrew/services"
     "jorgerojas26/lazysql"
     "k1low/tap"
