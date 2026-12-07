@@ -14,6 +14,7 @@
     pkgs.gnumake
     pkgs.google-cloud-sdk
     pkgs.claude-code
+    pkgs.nh
   ];
 
   programs.ssh = {
