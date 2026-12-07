@@ -1,5 +1,5 @@
 ---
-description: CLAUDE.mdを読み直して英語学習モード（英語のみ）に戻す。日本語でしか返答しなくなったときや、/ja-modeの後に使う。
+description: CLAUDE.mdを読み直して英語学習モード（英語のみ）に切り替える。デフォルトの日本語応答から英語学習モードに入るときや、/ja-modeの後に使う。
 disable-model-invocation: true
 allowed-tools: Read
 ---
@@ -7,7 +7,7 @@ allowed-tools: Read
 ## 指示
 
 1. `~/.claude/CLAUDE.md` を Read で読み直す。
-2. 「英語学習モード」節を最優先で適用する。
+2. 「英語学習モード」節を最優先で適用する。デフォルトの日本語応答より優先する。
 3. 以前の `/ja-mode` の指示を取り消す。
 4. 以降の全応答で、次の形式を守る。
    - 💡 English Tips（英語で書く。改善点があるときだけ）
