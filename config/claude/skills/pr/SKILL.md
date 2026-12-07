@@ -1,6 +1,7 @@
 ---
 description: Pull Requestを安全に作成する。PRを作りたいとき、gh pr createを実行したいときに使う。
 allowed-tools: Bash, Read, Glob
+argument-hint: "[ready] [assignee:<user>] [reviewer:<user>]"
 ---
 
 ## 現在の状態
@@ -30,7 +31,12 @@ git checkout -b <branch-name>
 ```
 git log origin/<default>..HEAD --oneline
 git diff origin/<default>..HEAD --stat
+git diff HEAD --stat
+git ls-files --others --exclude-standard
 ```
+
+- `git diff HEAD --stat` に出力がある場合は、追跡ファイルの未コミット変更をコミット対象にする（Step 5 と Step 7 を参照）。
+- 未追跡ファイルはコミットに含めない。`git ls-files --others --exclude-standard` に出力がある場合は、その一覧をユーザーに報告する。
 
 コンフリクトがある場合は即停止して報告する。
 
@@ -49,19 +55,48 @@ diffを読んでタイトルと本文を生成する。
 **タイトル形式**: `<type>: <summary>`（70文字以内）
 - type: `feat` / `fix` / `refactor` / `docs` / `chore` / `test`
 
+**コミットメッセージ**（追跡ファイルに未コミット変更がある場合だけ生成する）:
+- Conventional Commits 形式、本文は日本語にする（例: `feat: ユーザー認証にOAuth2を追加`）
+
 **本文形式**:
 - Step 4 で対象リポジトリの `.github/pull_request_template.md` が見つかった場合はそれに従う
 - 見つからなかった場合は `~/.claude/.github/pull_request_template.md` を Read で読み、その構成に従う
 
 ## Step 6: ユーザー確認（必須・実行前に必ず行う）
 
-以下を明示してユーザーに確認を取る：
+既定値は以下とする。ユーザーの指示または引数（`$ARGUMENTS`）で指定があった項目だけ上書きする。
 
-1. **draft** にするか ready にするか
-2. **base ブランチ**: `<検出したデフォルトブランチ>` であることを明示
-3. **レビュアー**をアサインするか
+| 項目 | 既定値 | 上書きの例 |
+|------|--------|------------|
+| 状態 | draft | `ready` |
+| assignee | なし | `assignee:@me`, `assignee:<user>` |
+| reviewer | なし | `reviewer:<user>` |
+
+draft・assignee・reviewer をユーザーに個別に質問しない。以下をまとめて提示し、1回だけ確認を取る：
+
+1. コミットメッセージとコミット対象ファイル（未コミット変更がある場合）
+2. タイトルと本文
+3. **base ブランチ**: `<検出したデフォルトブランチ>`
+4. 状態・assignee・reviewer の最終値
+
+この確認で承認を得たら、Step 7 のコミットと push を追加の確認なしで実行する。
 
 ## Step 7: 実行
+
+追跡ファイルに未コミット変更がある場合は、追跡ファイルだけをコミットする：
+
+```bash
+git add -u
+git commit -m "<commit-message>"
+```
+
+ブランチを push する：
+
+```bash
+git push -u origin <current-branch>
+```
+
+PR を作成する：
 
 ```bash
 gh pr create \
@@ -71,12 +106,17 @@ gh pr create \
 <body>
 EOF
 )" \
-  [--draft]
+  --draft
 ```
+
+- ready を指定された場合だけ `--draft` を外す。
+- assignee を指定された場合だけ `--assignee <user>` を足す。
+- reviewer を指定された場合だけ `--reviewer <user>` を足す。
 
 ## 禁止事項
 
 - デフォルトブランチへの直push（必ずユーザー確認）
+- `git add -A` / `git add .` の使用（未追跡ファイルを含めない）
 - デフォルトブランチ上でのPR作成（必ずブランチを切ってから行う）
 - コンフリクトがある状態でのPR作成（即停止して報告）
 - `main` / `master` の決め打ち
