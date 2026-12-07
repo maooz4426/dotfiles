@@ -12,5 +12,6 @@
     jq
     lazygit
     age
+    uv
   ];
 }
