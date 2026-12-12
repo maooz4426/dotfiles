@@ -16,6 +16,10 @@
     pkgs.claude-code
   ];
 
+  home.sessionPath = [
+    "$HOME/.local/bin"
+  ];
+
   programs.ssh = {
     enable = true;
     settings."*".AddKeysToAgent = "yes";
