@@ -1,21 +1,21 @@
 ---
 name: search
-description: Research a question on the web and report the answer with sources. Use for tool, library, API, or version questions that need current facts.
+description: Webで質問を調査し、ソース付きで回答を報告する。ツール、ライブラリ、API、バージョンについて最新の事実が必要な質問（調べて、検索して）に使う。
 ---
 
-## Steps
-1. Split the question into small, checkable parts.
-2. Search for each part. Prefer official documentation, release notes, and source code.
-3. Open the primary source. Do not rely on search snippets.
-4. Compare at least two sources when they disagree or when the source is not official.
-5. Write the answer.
+## 手順
+1. 質問を、確認できる小さな部分に分ける。
+2. 各部分を検索する。公式ドキュメント、リリースノート、ソースコードを優先する。
+3. 一次情報を開く。検索結果の抜粋に頼らない。
+4. ソース同士が食い違う場合、またはソースが公式でない場合は、2つ以上のソースを比較する。
+5. 回答を書く。
 
-## Output format
-- **Answer**: 1 to 3 sentences.
-- **Evidence**: one bullet for each claim. Add the URL and the source date.
-- **Unverified**: list each claim that you could not confirm. Write "None" if all claims are confirmed.
+## 出力フォーマット
+- **回答**: 1〜3文。
+- **根拠**: 主張ごとに1つの箇条書き。URLとソースの日付を付ける。
+- **未検証**: 確認できなかった主張を列挙する。すべての主張を確認できた場合は「なし」と書く。
 
-## Rules
-- Do not edit files.
-- Do not guess. Write "unverified" instead.
-- State the version that the answer applies to.
+## ルール
+- ファイルを編集しない。
+- 推測しない。代わりに「未検証」と書く。
+- 回答が対象とするバージョンを書く。

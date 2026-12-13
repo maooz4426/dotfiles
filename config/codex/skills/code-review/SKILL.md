@@ -1,34 +1,34 @@
 ---
 name: code-review
-description: Review a git diff, a branch, or a file for bugs, security problems, and design problems. Use when the user asks for a code review.
+description: git diff、ブランチ、ファイルをレビューし、バグ・セキュリティの問題・設計の問題を見つける。ユーザーがコードレビュー（code review）を頼んだときに使う。
 ---
 
-## Steps
-1. Find the review target.
-   - If the user names a branch or PR, run `git diff <default-branch>...<target>`.
-   - Otherwise, run `git diff` and `git diff --staged`.
-   - Get the default branch with `git remote show origin | grep 'HEAD branch'`. Do not assume `main`.
-2. Read the changed files in full. Read the callers of changed functions.
-3. Check each change against the list below.
-4. Report only findings that you can explain with a concrete failure.
+## 手順
+1. レビュー対象を決める。
+   - ユーザーがブランチまたはPRを指定した場合は、`git diff <default-branch>...<target>` を実行する。
+   - それ以外の場合は、`git diff` と `git diff --staged` を実行する。
+   - デフォルトブランチは `git remote show origin | grep 'HEAD branch'` で取得する。`main` と決めつけない。
+2. 変更されたファイルを全文読む。変更された関数の呼び出し元を読む。
+3. 各変更を下のチェックリストと照合する。
+4. 具体的な失敗で説明できる指摘だけを報告する。
 
-## Checklist
-- Correctness: wrong logic, off-by-one errors, null or empty input, error paths.
-- Security: injection, unsafe input, secrets in code, wrong permissions.
-- Concurrency and state: race conditions, shared state, resource leaks.
-- Compatibility: changed public interfaces, changed defaults.
-- Tests: missing tests for changed behavior.
+## チェックリスト
+- 正しさ: 誤ったロジック、off-by-oneエラー、nullまたは空の入力、エラー処理の経路。
+- セキュリティ: インジェクション、安全でない入力、コード内のシークレット、誤った権限。
+- 並行性と状態: 競合状態、共有状態、リソースリーク。
+- 互換性: 変更された公開インターフェース、変更されたデフォルト値。
+- テスト: 変更された動作に対するテストの不足。
 
-## Output format
-List findings from most severe to least severe. Use this format for each finding:
+## 出力フォーマット
+指摘は重大度の高い順に並べる。各指摘は次のフォーマットで書く:
 
-- `[bug|security|design|nit]` `file_path:line` — one-sentence summary.
-  - Failure: the input or state that causes the problem, and the wrong result.
-  - Fix: a short suggestion.
+- `[bug|security|design|nit]` `file_path:line` — 1文の要約。
+  - 失敗条件: 問題を起こす入力または状態と、誤った結果。
+  - 修正案: 短い提案。
 
-Write "No findings" if you find nothing.
+指摘がない場合は「指摘なし」と書く。
 
-## Rules
-- Do not edit files.
-- Do not report style preferences as bugs.
-- Do not report a finding that you cannot explain with a concrete failure.
+## ルール
+- ファイルを編集しない。
+- スタイルの好みをbugとして報告しない。
+- 具体的な失敗で説明できない指摘は報告しない。
