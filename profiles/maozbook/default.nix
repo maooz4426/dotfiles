@@ -55,6 +55,7 @@
     "discord"
     "obs"
     "claude"
+    "claude-duet"
     "dotnet-sdk"
     "unity-cli"
     "chatgpt"
