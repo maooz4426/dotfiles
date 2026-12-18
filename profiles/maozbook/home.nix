@@ -15,6 +15,7 @@
     pkgs.docker # Docker CLI
     pkgs.docker-buildx
     pkgs.docker-compose
+    pkgs.devcontainer # Dev Containers CLI
     pkgs.nerd-fonts.hack # Hack Nerd Font
     pkgs.mosh # モバイル向けSSHクライアント
     pkgs.mariadb.client # MySQLクライアント（CLIのみ）
