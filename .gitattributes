@@ -1,0 +1,2 @@
+# filterの定義はmodules/home/git.nixにある
+config/claude/settings.json filter=claude-settings

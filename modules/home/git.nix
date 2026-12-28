@@ -32,6 +32,10 @@
         new = "yellow";
         old = "red";
       };
+      # config/claude/settings.jsonのmodelSettingsを差分とコミットから除外する。
+      # Claude Codeが/effortの変更時に書き込む、ホストごとの値のため。
+      # 対象ファイルはリポジトリルートの.gitattributesで指定する。
+      "filter \"claude-settings\"".clean = "${pkgs.jq}/bin/jq --indent 2 'del(.modelSettings)'";
       http.postBuffer = 524288000;
       init.defaultBranch = "main";
       url."ssh://git@github.com/".insteadOf = "https://github.com/";
