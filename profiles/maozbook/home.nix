@@ -23,6 +23,7 @@
     pkgs.golangci-lint
     pkgs.sops
     pkgs.postgresql # psqlクライアントCLI（サーバーは含まない）
+    pkgs.atlas # DBスキーマ管理（Atlas）
     pkgs.ansible
     pkgs.kubectl # Kubernetes CLI
     pkgs.k9s # Kubernetes TUI
