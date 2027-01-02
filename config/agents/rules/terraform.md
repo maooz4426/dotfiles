@@ -13,7 +13,7 @@ paths:
 
 ## root module
 - `hashicorp/*` providerは完全なバージョン（例: `version = "6.72.0"`）に固定する。ほかのproviderは `~>` の制約とlockファイルで固定する。
-- `.terraform.lock.hcl` を必ずコミットする。
+- `.terraform.lock.hcl` を必ずコミットする。`linux_amd64` と `darwin_arm64` のハッシュを含める（`terraform providers lock -platform=linux_amd64 -platform=darwin_arm64`）。
 
 ## 再利用module
 - `required_version` とproviderの下限だけを書く。lockファイルをコミットしない。
