@@ -1,5 +1,6 @@
 # Codex CLIのグローバル設定。
-# AGENTS.mdは~/.codex、スキルは~/.agents/skills（Codexのユーザースキル置き場）にリンクする。
+# Codex専用のスキルを~/.agents/skills（Codexのユーザースキル置き場）にリンクする。
+# AGENTS.mdと、Claude Codeと共有するスキルは agents.nix で管理する。
 # 実体はdotfiles/config/codexに置く。
 #
 # ~/.codex/config.tomlはCodexが実行時に書き換える（projectsのtrust、plugins、MCP）ため、
@@ -12,7 +13,6 @@ let
 in
 {
   home.file = {
-    ".codex/AGENTS.md".source = config.lib.file.mkOutOfStoreSymlink "${codexDir}/AGENTS.md";
     ".agents/skills/search".source = config.lib.file.mkOutOfStoreSymlink "${codexDir}/skills/search";
     ".agents/skills/code-review".source = config.lib.file.mkOutOfStoreSymlink "${codexDir}/skills/code-review";
   };

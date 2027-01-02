@@ -1,17 +1,21 @@
 ---
+name: pr
 description: Pull Requestを安全に作成する。PRを作りたいとき、gh pr createを実行したいときに使う。
 allowed-tools: Bash, Read, Glob
 argument-hint: "[ready] [assignee:<user>] [reviewer:<user>]"
 ---
 
-## 現在の状態
-!`git branch --show-current`
-!`git remote show origin | grep 'HEAD branch'`
-!`git status --short`
+## Step 1: 現在の状態とデフォルトブランチの取得
 
-## Step 1: デフォルトブランチの取得
+次を実行する。
 
-`git remote show origin | grep 'HEAD branch'` の出力からデフォルトブランチ名を取得する。`main` と決め打ちしない。
+```bash
+git branch --show-current
+git remote show origin | grep 'HEAD branch'
+git status --short
+```
+
+`HEAD branch` の行からデフォルトブランチ名を取得する。`main` と決め打ちしない。
 
 ## Step 2: デフォルトブランチ保護チェック（最重要）
 
@@ -60,11 +64,11 @@ diffを読んでタイトルと本文を生成する。
 
 **本文形式**:
 - Step 4 で対象リポジトリの `.github/pull_request_template.md` が見つかった場合はそれに従う
-- 見つからなかった場合は `~/.claude/.github/pull_request_template.md` を Read で読み、その構成に従う
+- 見つからなかった場合は「概要」「動作結果」「チェックリスト」「参考」の見出しで書く。書く内容がない見出しは省略する
 
 ## Step 6: ユーザー確認（必須・実行前に必ず行う）
 
-既定値は以下とする。ユーザーの指示または引数（`$ARGUMENTS`）で指定があった項目だけ上書きする。
+既定値は以下とする。ユーザーの指示またはスキルの引数で指定があった項目だけ上書きする。
 
 | 項目 | 既定値 | 上書きの例 |
 |------|--------|------------|

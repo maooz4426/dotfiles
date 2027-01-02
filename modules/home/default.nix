@@ -9,6 +9,7 @@
     ./starship.nix
     ./zsh.nix
     ./cli.nix
+    ./agents.nix
     ./claude.nix
     ./codex.nix
   ];
