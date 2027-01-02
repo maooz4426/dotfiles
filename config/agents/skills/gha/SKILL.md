@@ -1,14 +1,18 @@
 ---
+name: gha
 description: GitHub Actionsのワークフローの下地を作る。GHAを組みたいとき、workflowを作りたいとき、CIを追加したいときに使う。
 allowed-tools: Bash, Read, Glob, Write, AskUserQuestion
 ---
 
-## 現在の状態
-!`git branch --show-current`
-!`ls .github/workflows 2>/dev/null || true`
-!`ls go.mod package.json flake.nix makefile Makefile pyproject.toml Cargo.toml 2>/dev/null || true`
-
 ## Step 1: 現状把握
+
+次を実行する。
+
+```bash
+git branch --show-current
+ls .github/workflows 2>/dev/null || true
+ls go.mod package.json flake.nix makefile Makefile pyproject.toml Cargo.toml 2>/dev/null || true
+```
 
 - `.github/workflows/` の既存ファイルを読む。命名とスタイルを合わせる。
 - 言語とビルドツールを確認する（`go.mod`、`package.json`、`flake.nix`、`makefile` 等）。
@@ -16,7 +20,7 @@ allowed-tools: Bash, Read, Glob, Write, AskUserQuestion
 
 ## Step 2: ヒアリング（必須・生成前に必ず行う）
 
-AskUserQuestion で以下を確認する。推測で埋めない。
+以下をユーザーに確認し、回答を待つ。推測で埋めない。
 
 1. **実行内容**: lint / test / build / その他（複数選択可）
 2. **トリガー**: `push` / `pull_request` / `workflow_dispatch` / `schedule`、対象ブランチ
