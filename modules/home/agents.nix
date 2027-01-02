@@ -8,7 +8,7 @@ let
   link = path: { source = config.lib.file.mkOutOfStoreSymlink "${agentsDir}/${path}"; };
 
   sharedRules = [ "go" "typescript" "terraform" "github-actions" ];
-  sharedSkills = [ "pr" "gha" "terraform-import" ];
+  sharedSkills = [ "pr" ];
 
   linkAll = targets: path: lib.genAttrs (map (dir: "${dir}/${path}") targets) (_: link path);
 in
